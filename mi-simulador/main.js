@@ -12,7 +12,7 @@ function mostrarMensaje(mensaje) {
 }
 
 
-function jugarAdivinarElLenguaje(lenguajeCorrecto) {
+function jugarAdivinaElLenguaje(lenguajeCorrecto) {
     let intentos = 6
     let gano = false
 
@@ -44,4 +44,4 @@ function jugarAdivinarElLenguaje(lenguajeCorrecto) {
     }
 }
 
-jugarAdivinarElLenguaje(LENGUAJE)
+jugarAdivinaElLenguaje(LENGUAJE)
