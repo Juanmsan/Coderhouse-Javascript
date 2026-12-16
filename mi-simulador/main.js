@@ -12,7 +12,7 @@ function mostrarMensaje(mensaje) {
 }
 
 
-function jugarAhorcado(lenguajeCorrecto) {
+function jugarAdivinarElLenguaje(lenguajeCorrecto) {
     let intentos = 6
     let gano = false
 
@@ -44,4 +44,4 @@ function jugarAhorcado(lenguajeCorrecto) {
     }
 }
 
-jugarAhorcado(LENGUAJE)
+jugarAdivinarElLenguaje(LENGUAJE)
