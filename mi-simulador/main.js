@@ -1,24 +1,47 @@
-const LENGUAJE = "JavaScript";
-let intentos = 6;
-let gano = false;
+const LENGUAJE = "JavaScript"
 
-alert("Bienvenido/a a Adivinar el Lenguaje de Programación. Tenes 6 intentos");
+function solicitarLenguaje(mensaje) {
+    return prompt(mensaje)
+}
 
-while (intentos > 0 || !gano) {
-    let palabra = prompt("Ingresa un lenguaje: ");
+const comprobarRespuesta = (respuesta, lenguajeCorrecto) => respuesta === lenguajeCorrecto
 
-    if (palabra === LENGUAJE) {
-        alert("FELICIDADES!. Adivinaste el lenguaje!");
-        gano = true;
-        intentos = 0;
+
+function mostrarMensaje(mensaje) {
+    alert(mensaje)
+}
+
+
+function jugarAhorcado(lenguajeCorrecto) {
+    let intentos = 6
+    let gano = false
+
+    mostrarMensaje("Bienvenido/a a adivinar el lenguaje de programación")
+    mostrarMensaje(
+        "Tenés " + intentos +
+        " intentos para adivinar el lenguaje de programación."
+    )
+    
+    while (intentos > 0 && !gano) {
+        const respuesta = solicitarLenguaje(
+            "Ingresá un lenguaje. Intentos restantes: " + intentos
+        )
+
+        gano = comprobarRespuesta(respuesta, lenguajeCorrecto)
+
+        if (gano) {
+            mostrarMensaje("¡Ganaste! ¡Adivinaste el lenguaje!")
+        } else {
+            intentos--
+            mostrarMensaje("Respuesta incorrecta. Te quedan " + intentos + " intentos.")
+        }
     }
-    else {
-        intentos--;
-        alert("UFF!. Te quedan: " + intentos + " intentos");
+
+    if (!gano) {
+        mostrarMensaje(
+            "Lo siento, perdiste. El lenguaje era: " + lenguajeCorrecto
+        )
     }
 }
 
-if (!gano) {
-    alert("Lo siento no adiviniste, el Lenguaje era: " + LENGUAJE);
-}
-
+jugarAhorcado(LENGUAJE)
